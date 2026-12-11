@@ -3,6 +3,7 @@ import { z } from "zod";
 import { AUTHOR_IDS } from "@/content/authors";
 import {
   BLOG_CATEGORIES,
+  MIN_POST_TAGS,
   POST_DESCRIPTION_LENGTH,
   POST_SLUG_PATTERN,
   POST_TITLE_LENGTH,
@@ -26,6 +27,7 @@ export const postMetaSchema = z
     publishedAt: z.iso.date(),
     updatedAt: z.iso.date().optional(),
     category: z.enum(BLOG_CATEGORIES),
+    tags: z.array(z.string().trim().min(1)).min(MIN_POST_TAGS).optional(),
     authorId: z.enum(AUTHOR_IDS),
     draft: z.boolean().default(false),
     image: z
@@ -41,6 +43,10 @@ export const postMetaSchema = z
   .refine((meta) => !meta.updatedAt || meta.updatedAt >= meta.publishedAt, {
     message: "updatedAt can't be earlier than publishedAt.",
     path: ["updatedAt"],
+  })
+  .refine((meta) => !meta.tags || new Set(meta.tags).size === meta.tags.length, {
+    message: "tags must be unique.",
+    path: ["tags"],
   });
 
 export const isValidPostSlug = (slug: string) => POST_SLUG_PATTERN.test(slug);

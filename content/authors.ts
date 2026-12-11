@@ -1,12 +1,13 @@
 import type { Author } from "@/lib/blog/types";
 
-// Placeholder founder profile: replace name, bio and add a photo before the first post goes live.
+// Replace the LinkedIn placeholder with the real profile before publishing.
 export const AUTHORS = {
   founder: {
-    id: "founder",
-    name: "Name",
-    role: "Founder of SettleMates",
-    bio: "Builds SettleMates and writes its guides on splitting bills, trips and shared flats.",
+    name: "Rupesh",
+    role: "Founder of Krishna Finance",
+    bio: "Rupesh is a financial advisor who helps individuals and families make confident decisions about budgeting, saving, borrowing and planning ahead. He writes plain-language guides that turn everyday money questions into practical steps.",
+    linkedIn: "https://www.linkedin.com/in/rupesh-sarvaiya-464385119/",
+    image: "/authors/rupesh.svg",
   },
 } as const satisfies Record<string, Author>;
 

@@ -9,5 +9,3 @@ export const ROUTES = {
 } as const;
 
 export const blogPostPath = (slug: string) => `${ROUTES.blog}/${slug}`;
-
-export const authorPath = (authorId: string) => `${ROUTES.about}#${authorId}`;

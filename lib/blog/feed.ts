@@ -26,6 +26,7 @@ export const buildRssFeed = (posts: PostSummary[]) => {
       `<guid isPermaLink="true">${url}</guid>`,
       `<description>${escapeXml(post.meta.description)}</description>`,
       `<category>${escapeXml(post.meta.category)}</category>`,
+      ...(post.meta.tags ?? []).map((tag) => `<category>${escapeXml(tag)}</category>`),
       `<pubDate>${toRfc822(post.meta.publishedAt)}</pubDate>`,
       "</item>",
     ].join("");

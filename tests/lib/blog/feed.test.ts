@@ -20,6 +20,21 @@ describe("RSS feed", () => {
     expect(feed).not.toContain("secret-draft");
   });
 
+  it("adds each post tag as an RSS category", () => {
+    const feed = buildRssFeed([
+      buildPost({
+        meta: {
+          tags: ["Saving money", "Budgeting", "Expense tracking", "Flatmates", "Trips"],
+        },
+      }),
+    ]);
+
+    expect(feed).toContain("<category>Guides</category>");
+    expect(feed).toContain("<category>Saving money</category>");
+    expect(feed).toContain("<category>Expense tracking</category>");
+    expect(feed).toContain("<category>Trips</category>");
+  });
+
   it("is still a valid empty channel before the first post", () => {
     const feed = buildRssFeed([]);
     expect(feed).toContain("<channel>");

@@ -1,13 +1,12 @@
-import type { StaticImageData } from "next/image";
 import type { z } from "zod";
 import type { postMetaSchema } from "./schema";
 
 export interface Author {
-  id: string;
   name: string;
   role: string;
   bio: string;
-  image?: StaticImageData;
+  linkedIn?: string;
+  image?: string;
 }
 
 export type PostMeta = z.output<typeof postMetaSchema>;

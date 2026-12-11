@@ -7,7 +7,7 @@ export const TERMS_PAGE = {
     "The plain-language terms for using SettleMates, the free tool that works out who pays whom.",
   summary:
     "The plain-language terms for using SettleMates, the free tool that works out who pays whom. By using the site, you agree to them.",
-  updatedAt: "2026-11-18",
+  updatedAt: "2026-11-20",
 } as const;
 
 export const TERMS_HIGHLIGHTS: LegalHighlight[] = [

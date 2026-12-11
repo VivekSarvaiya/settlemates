@@ -1,4 +1,4 @@
-import { ROUTES, authorPath, blogPostPath } from "@/config/routes";
+import { ROUTES, blogPostPath } from "@/config/routes";
 import { SITE_LANGUAGE } from "@/config/site";
 import { getLastModified } from "@/lib/blog/select";
 import type { Author, PostSummary } from "@/lib/blog/types";
@@ -22,13 +22,15 @@ export const buildPostStructuredData = (post: PostSummary, author: Author) => {
         dateModified: getLastModified(meta),
         inLanguage: SITE_LANGUAGE,
         articleSection: meta.category,
+        keywords: meta.tags?.join(", "),
         wordCount: post.wordCount,
         image: meta.image ? absoluteUrl(meta.image.src.src) : undefined,
         author: {
           "@type": "Person",
           name: author.name,
           jobTitle: author.role,
-          url: absoluteUrl(authorPath(author.id)),
+          url: absoluteUrl(ROUTES.about),
+          sameAs: author.linkedIn ? [author.linkedIn] : undefined,
         },
         publisher: getPublisherReference(),
       },

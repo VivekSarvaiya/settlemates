@@ -40,8 +40,9 @@ Already done in the repo: sitemap, `robots.txt`, canonical URLs, Open Graph and 
 
 ## 1. Replace placeholders with real data
 
-- [ ] **[Now · you]** Founder name, bio and photo in `content/authors.ts` (currently "Name"). Shown on About, post bylines and the `BlogPosting` structured data.
-- [ ] **[Now · you]** Either replace the author before deploying, or set the three posts in `content/blog/*/meta.ts` to `draft: true` until you do. They are published under "Name" right now.
+- [x] **[Now · you]** Author name, role and bio in `content/authors.ts` (Rupesh, Founder of Krishna Finance, 2026-11-20). Shown in post bylines, author boxes and the `BlogPosting` structured data.
+- [ ] **[Now · you]** Replace the placeholder LinkedIn URL and add a photo in `content/authors.ts` before publishing. The URL currently points to `your-handle`.
+- [x] **[Now · you]** The three posts in `content/blog/*/meta.ts` are published under Rupesh, not the old placeholder "Name".
 - [ ] **[Now · you]** Choose the contact address (for example `hello@yourdomain`). Then update `CONTACT_EMAIL` in `config/site.ts`; it's used on About, Privacy and Terms.
 - [ ] **[Now · you]** Review `content/pages/privacy.mdx` and `content/pages/terms.mdx` (they're drafts, not legal advice). Update `updatedAt` in `app/(marketing)/privacy/_lib/const.ts` and `app/(marketing)/terms/_lib/const.ts` when you change them.
 - [x] **[Now · you]** Pick the analytics provider (section 6). Then name it in `privacy.mdx` section 3, and change "may use a cookie" to match what it really does. Done 2026-11-19: Vercel Web Analytics + Speed Insights; Privacy section 3 now names them and states their real cookie and data handling.

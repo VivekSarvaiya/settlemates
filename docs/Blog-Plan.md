@@ -67,9 +67,9 @@ The first published post turns all three on automatically, which avoids launchin
 
 **D7. No pagination or category pages yet.** The index lists every post until there are about 24. After that, add `/blog/page/[n]` (a path, not `?page=`). Posts still show a category badge. Starter categories, all in one constant: **Guides, Trips, Flatmates, Money basics**.
 
-**D8. Authors are shown on the About page, not on separate author pages.** Author records live in `content/authors.ts`. The author box and `BlogPosting.author.url` link to `/about#<authorId>`.
+**D8. Authors are shown in bylines and blog author boxes, not on separate author pages or the About page.** Author records live in `content/authors.ts`. The author box links to the author's social profile; `BlogPosting.author.url` points to `/about`.
 
-**D9. About, Privacy and Terms have their own layouts, not the blog's.** About is a landing-style page built from components and `const.ts` data in `app/(marketing)/about/_components/`: hero with key facts, principles, today vs. next (reusing the home page's `UPCOMING_MODES`), the founder card with the `#founder` anchor, and a dark contact band. Privacy and Terms share `components/shared/LegalPage`: a muted header band with summary and last-updated date, "at a glance" cards, a numbered contents list (sticky on desktop), and smaller document type via `LEGAL_MDX_COMPONENTS`. Their text stays in `content/pages/{privacy,terms}.mdx`. Sections must be numbered `## 1. …`, `## 2. …` (a test enforces it), and the contents list is read from those headings by `lib/contentPages.ts`. The text describes the site as it will launch: no accounts, the split never stored on our servers, and analytics (owner decision, 2026-11-18) that never receives split data. Site copy only claims things about the split itself, never "no cookies" or "no tracking". It is a draft for the owner to review, not legal advice.
+**D9. About, Privacy and Terms have their own layouts, not the blog's.** About is a landing-style page built from components and `const.ts` data in `app/(marketing)/about/_components/`: hero with key facts, principles, today vs. next (reusing the home page's `UPCOMING_MODES`), and a dark contact band. Privacy and Terms share `components/shared/LegalPage`: a muted header band with summary and last-updated date, "at a glance" cards, a numbered contents list (sticky on desktop), and smaller document type via `LEGAL_MDX_COMPONENTS`. Their text stays in `content/pages/{privacy,terms}.mdx`. Sections must be numbered `## 1. …`, `## 2. …` (a test enforces it), and the contents list is read from those headings by `lib/contentPages.ts`. The text describes the site as it will launch: no accounts, the split never stored on our servers, and analytics (owner decision, 2026-11-18) that never receives split data. Site copy only claims things about the split itself, never "no cookies" or "no tracking". It is a draft for the owner to review, not legal advice.
 
 **D10. Optional `<QuickSplit />` component** that embeds the real calculator inside an article. It isn't in the global MDX component list: a post imports it at the top (`import { QuickSplit } from "@/components/mdx/QuickSplit/QuickSplit"`), and it lazy-loads the calculator with `next/dynamic`.
 
@@ -92,7 +92,7 @@ The first published post turns all three on automatically, which avoids launchin
 
 ```txt
 content/
-  authors.ts                        # author records: name, role, bio, optional photo import
+  authors.ts                        # author records: name, role, bio, social links, optional photo import
   blog/<slug>/meta.ts · index.mdx   # typed meta + body; images beside them
   pages/privacy.mdx · terms.mdx     # numbered legal sections; About is component-built
 mdx-components.tsx                  # required by @next/mdx; maps elements → components/mdx
@@ -162,7 +162,7 @@ Every component folder follows the `Feature.tsx` / `useFeature.ts` / `types.ts` 
 7. Disclaimer, only where the post includes `<Disclaimer />`
 8. Call-to-action card linking to the calculator (always shown; `<CtaCard />` is also available mid-article)
 9. Share button
-10. Author box, linking to `/about#<authorId>`
+10. Author box, linking to the author's social profile
 11. Read next (full-width band): "Keep reading" with up to 3 related posts (same category first, then newest) and an "All guides" link, then "Quick links" to the calculator, all guides, How it works and the FAQ (`[slug]/_components/QuickLinks/const.ts`)
 
 **Behind the page:**
@@ -206,7 +206,7 @@ Update `AGENTS.md` (Current State and Roadmap) and `MEMORY.md` when done. Commit
 
 ## 6. Owner answers (2026-11-18)
 
-1. **Author:** one author, the founder. Until the real details are in, `content/authors.ts` holds a clearly marked placeholder: name **"Name"**, role **"Founder of SettleMates"**, a placeholder bio and initials instead of a photo. Replace them with the real name, a 2–3 sentence bio and a photo **before publishing the first post**. Google weighs real authorship heavily for money topics.
+1. **Author:** one author. `content/authors.ts` now holds Rupesh, **Founder of Krishna Finance**, with a financial-advisor bio and a clearly marked placeholder LinkedIn URL. The photo and real LinkedIn URL still need replacing **before publishing**. Google weighs real authorship heavily for money topics.
 2. **Operator:** an individual, not a company. The contact email is a placeholder (`CONTACT_EMAIL` in `config/site.ts`, set to an `example.com` address). Replace it before launch; the About, Privacy and Terms pages read it from that one place.
 3. **Ads:** AdSense is later, not now. Analytics will be added before launch (2026-11-18), so the trust pages already describe it and make no "no cookies" or "no tracking" claims. Before applying for AdSense:
    - update the Privacy page (third-party cookies, Google as a vendor);
@@ -216,14 +216,15 @@ Update `AGENTS.md` (Current State and Roadmap) and `MEMORY.md` when done. Commit
 
 ### Before launch checklist (placeholders to replace)
 
-- [ ] Author name, bio and photo in `content/authors.ts`
+- [x] Author name, role and bio in `content/authors.ts` (Rupesh, 2026-11-20)
+- [ ] Author photo and real LinkedIn URL in `content/authors.ts` (URL is a placeholder)
 - [ ] `CONTACT_EMAIL` in `config/site.ts`
 - [ ] Owner review of `content/pages/privacy.mdx` and `content/pages/terms.mdx`
 - [ ] Analytics is live before launch. The Privacy page (section 3) already says the site uses it; launching without it makes that section wrong.
 - [ ] Analytics drops the URL fragment (`#split=…`) from every captured URL and event before anything leaves the browser, and never records calculator inputs or session replays of them. The Privacy page promises this, and the fragment holds the names and amounts.
 - [ ] Name the analytics provider in `content/pages/privacy.mdx` section 3 and confirm whether it sets cookies; adjust "may use a cookie" to match.
 - [x] Placeholder draft post deleted; replaced by three real posts (section 10)
-- [ ] Before deploying: the three posts are published (`draft: false`) under the placeholder author "Name". Replace the author first, or set `draft: true` until you do.
+- [x] Before deploying: the three posts are published (`draft: false`) under Rupesh, not the old placeholder "Name".
 
 ---
 
@@ -269,6 +270,13 @@ Update `AGENTS.md` (Current State and Roadmap) and `MEMORY.md` when done. Commit
      publishedAt: "2026-12-01", // YYYY-MM-DD
      updatedAt: "2026-12-05", // optional, not before publishedAt
      category: "Flatmates", // Guides | Trips | Flatmates | Money basics
+     tags: [
+       "Rent splitting",
+       "Flatmates",
+       "Budgeting",
+       "Shared expenses",
+       "Saving money",
+     ], // optional; at least 5 unique, add to every new post
      authorId: "founder",
      draft: true, // flip to false (or remove) to publish
      image: { src: hero, alt: "…" }, // optional
@@ -282,15 +290,13 @@ Update `AGENTS.md` (Current State and Roadmap) and `MEMORY.md` when done. Commit
 
 ---
 
-## 10. The three example posts (2026-11-18)
+## 10. Example posts
 
-Written as models for future posts. Each one shows a different pattern worth copying:
+Written as models for future posts:
 
-| Post                              | Category     | What it demonstrates                                                                                                                                     |
-| --------------------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `split-rent-fairly-unequal-rooms` | Flatmates    | One running example used across three methods; tables with right-aligned ₹ columns; a `tip` and a `warning` callout; a quoted message readers can copy   |
-| `split-group-trip-expenses`       | Trips        | Before, during and after structure; a worked settlement that matches the calculator's own answer (checked in the browser); the embedded `<QuickSplit />` |
-| `ask-friend-to-pay-you-back`      | Money basics | Ready-to-send message scripts as blockquotes; an internal link to another post; the `<Disclaimer />` for a post about lending money                      |
+| Post                 | Category     | What it demonstrates                                                             |
+| -------------------- | ------------ | -------------------------------------------------------------------------------- |
+| `save-money-in-2027` | Money basics | Worked ₹ tables, internal links, callouts, and the `<Disclaimer />`              |
 
 House style they follow:
 

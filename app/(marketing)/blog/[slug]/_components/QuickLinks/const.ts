@@ -9,7 +9,7 @@ export const QUICK_LINKS: QuickLink[] = [
   },
   {
     label: "All guides",
-    description: "Every article on splitting money with friends.",
+    description: "Every guide we have published.",
     href: ROUTES.blog,
   },
   {

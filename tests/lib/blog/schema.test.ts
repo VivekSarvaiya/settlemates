@@ -31,6 +31,18 @@ describe("post meta schema", () => {
     expect(() => parsePostMeta("dinner", undefined)).toThrow(/content\/blog\/dinner/);
   });
 
+  it("requires at least five unique tags when tags are provided", () => {
+    const fiveTags = ["Saving money", "Budgeting", "Expense tracking", "Flatmates", "Trips"];
+    expect(parsePostMeta("dinner", { ...VALID_META, tags: fiveTags }).tags).toEqual(fiveTags);
+    expect(parsePostMeta("dinner", VALID_META).tags).toBeUndefined();
+    expect(() => parsePostMeta("dinner", { ...VALID_META, tags: fiveTags.slice(0, 4) })).toThrow(
+      /tags/,
+    );
+    expect(() =>
+      parsePostMeta("dinner", { ...VALID_META, tags: [...fiveTags, "Saving money"] }),
+    ).toThrow(/tags/);
+  });
+
   it("rejects an update date before the publish date", () => {
     expect(() =>
       parsePostMeta("dinner", { ...VALID_META, updatedAt: "2026-10-01" }),

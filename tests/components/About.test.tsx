@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { AboutHero, Team } from "@/app/(marketing)/about/_components";
+import { AboutHero } from "@/app/(marketing)/about/_components";
 
 describe("About page", () => {
   it("points to the calculator, and to the guides only once there are some", () => {
@@ -20,10 +20,5 @@ describe("About page", () => {
       "href",
       "/blog",
     );
-  });
-
-  it("gives each author an anchor that bylines can link to", () => {
-    render(<Team />);
-    expect(screen.getByRole("article", { name: "Name" })).toHaveAttribute("id", "founder");
   });
 });

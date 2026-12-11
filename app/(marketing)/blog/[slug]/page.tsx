@@ -2,7 +2,7 @@ import { CtaCard } from "@/components/mdx";
 import { JsonLd } from "@/components/shared";
 import { Container } from "@/components/ui/container";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
-import { authorPath, blogPostPath } from "@/config/routes";
+import { ROUTES, blogPostPath } from "@/config/routes";
 import { SITE_NAME, SITE_OG_LOCALE } from "@/config/site";
 import { AUTHORS } from "@/content/authors";
 import { POST_ARTICLE_ID, RELATED_POST_LIMIT } from "@/lib/blog/const";
@@ -52,7 +52,7 @@ export async function generateMetadata({
       description: meta.description,
       publishedTime: meta.publishedAt,
       modifiedTime: getLastModified(meta),
-      authors: [absoluteUrl(authorPath(meta.authorId))],
+      authors: [absoluteUrl(ROUTES.about)],
       section: meta.category,
     },
     twitter: {

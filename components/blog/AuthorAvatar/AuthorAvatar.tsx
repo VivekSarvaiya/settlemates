@@ -17,6 +17,8 @@ export function AuthorAvatar({ author, size = "default" }: AuthorAvatarProps) {
         <Image
           src={author.image}
           alt=""
+          width={size === "lg" ? 40 : 32}
+          height={size === "lg" ? 40 : 32}
           sizes="40px"
           className="size-full rounded-full object-cover"
         />
